@@ -1,0 +1,2016 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RSL- Cienciometría | Cedesur de Colombia (Google Sites)</title>
+  <style>
+    :root {
+      --bg-primary: #0b1117;
+      --bg-secondary: #121b24;
+      --bg-card: #16222e;
+      --bg-elevated: #1d2d3d;
+      --accent-gold: #c69a5c;
+      --accent-copper: #c86d44;
+      --accent-teal: #2a9d8f;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border-subtle: rgba(198, 154, 92, 0.25);
+      --danger: #ef4444;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --radius: 12px;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent-gold);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent-gold);
+      outline-offset: 2px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+
+    /* Header & Navbar */
+    header {
+      background: linear-gradient(180deg, rgba(18, 27, 36, 0.98) 0%, rgba(11, 17, 23, 0.95) 100%);
+      border-bottom: 1px solid var(--border-subtle);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(10px);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .brand-logo-img {
+      width: 48px;
+      height: 58px;
+      object-fit: contain;
+      border-radius: 6px;
+      background-color: #000000;
+      padding: 2px;
+      border: 1px solid rgba(198, 154, 92, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-main);
+      letter-spacing: -0.01em;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--accent-copper);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    nav.main-nav {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      padding: 0.5rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .nav-btn:hover,
+    .nav-btn.active {
+      color: var(--text-main);
+      background: rgba(198, 154, 92, 0.14);
+      border-color: var(--border-subtle);
+    }
+
+    .nav-btn.cta-nav {
+      background: linear-gradient(135deg, var(--accent-copper), #a8522d);
+      color: #fff;
+      font-weight: 600;
+      border: none;
+    }
+
+    .nav-btn.cta-nav:hover {
+      filter: brightness(1.1);
+    }
+
+    /* Hero Section */
+    .hero {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 2rem;
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 2.25rem;
+      align-items: center;
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      background: rgba(198, 154, 92, 0.15);
+      border: 1px solid var(--border-subtle);
+      color: var(--accent-gold);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .price-pill {
+      background: rgba(42, 157, 143, 0.2);
+      border: 1px solid rgba(42, 157, 143, 0.5);
+      color: #99f6e4;
+      padding: 0.15rem 0.6rem;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .hero h2 {
+      font-size: clamp(1.8rem, 3.5vw, 2.65rem);
+      line-height: 1.18;
+      margin-bottom: 1rem;
+      font-weight: 800;
+      background: linear-gradient(to right, #ffffff, #e2d1b3);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p.lead {
+      font-size: 1.03rem;
+      color: var(--text-muted);
+      margin-bottom: 1.4rem;
+      max-width: 62ch;
+    }
+
+    .hero-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .meta-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+    }
+
+    .meta-box.highlight-price {
+      border-color: rgba(198, 154, 92, 0.65);
+      background: linear-gradient(145deg, rgba(198, 154, 92, 0.14), var(--bg-card));
+    }
+
+    .meta-box .label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-gold);
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    .meta-box .val {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-copper), #a64d27);
+      color: #fff;
+      border: none;
+      padding: 0.85rem 1.5rem;
+      border-radius: 10px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: 0 4px 16px rgba(200, 109, 68, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+      text-decoration: none;
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+      padding: 0.85rem 1.35rem;
+      border-radius: 10px;
+      font-size: 0.93rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-elevated);
+      border-color: var(--accent-gold);
+      text-decoration: none;
+    }
+
+    /* E-Card Académica */
+    .ecard-wrapper {
+      background: linear-gradient(145deg, #16222e, #0f171f);
+      border: 1px solid rgba(198, 154, 92, 0.45);
+      border-radius: 16px;
+      padding: 1.65rem;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ecard-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 1rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .ecard-brand-row {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .ecard-logo-img {
+      width: 44px;
+      height: 54px;
+      object-fit: contain;
+      border-radius: 6px;
+      background-color: #000000;
+      padding: 2px;
+      border: 1px solid rgba(198, 154, 92, 0.35);
+    }
+
+    .ecard-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-teal);
+      background: rgba(42, 157, 143, 0.14);
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .ecard-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 0.35rem;
+    }
+
+    .ecard-subtitle {
+      font-size: 0.88rem;
+      color: var(--accent-gold);
+      margin-bottom: 1.15rem;
+    }
+
+    .ecard-list {
+      list-style: none;
+      display: grid;
+      gap: 0.55rem;
+      font-size: 0.9rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .ecard-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      color: #cbd5e1;
+    }
+
+    .ecard-list li strong {
+      color: #fff;
+    }
+
+    .ecard-docente {
+      background: rgba(11, 17, 23, 0.65);
+      border: 1px solid rgba(198, 154, 92, 0.2);
+      border-radius: 10px;
+      padding: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .ecard-docente .name {
+      font-weight: 700;
+      color: var(--accent-gold);
+      font-size: 0.95rem;
+    }
+
+    .ecard-docente .creds {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .ecard-footer {
+      margin-top: 1rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    /* Main Container & Sections */
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem 3.5rem;
+    }
+
+    .section-block {
+      margin-top: 2.75rem;
+      scroll-margin-top: 85px;
+    }
+
+    .section-header {
+      margin-bottom: 1.4rem;
+    }
+
+    .section-header h3 {
+      font-size: 1.5rem;
+      color: #fff;
+      margin-bottom: 0.35rem;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .unit-num {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-copper);
+      margin-bottom: 0.4rem;
+      display: block;
+    }
+
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .unit-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: var(--transition);
+    }
+
+    .unit-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent-gold);
+    }
+
+    .unit-card h4 {
+      font-size: 1.06rem;
+      color: #fff;
+      margin-bottom: 0.6rem;
+      line-height: 1.35;
+    }
+
+    .unit-topics {
+      list-style: none;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      display: grid;
+      gap: 0.42rem;
+      margin-bottom: 1rem;
+    }
+
+    .unit-topics li::before {
+      content: "• ";
+      color: var(--accent-gold);
+      font-weight: bold;
+    }
+
+    .gema-badge {
+      background: rgba(198, 154, 92, 0.12);
+      border-left: 3px solid var(--accent-gold);
+      padding: 0.55rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      color: #e2e8f0;
+    }
+
+    .mentoring-banner {
+      margin-top: 1.4rem;
+      background: linear-gradient(90deg, rgba(42, 157, 143, 0.16) 0%, rgba(22, 34, 46, 0.95) 100%);
+      border: 1px solid rgba(42, 157, 143, 0.4);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.65rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.2rem;
+    }
+
+    /* Repositorio Drive y Selector Local de Soportes */
+    .repo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 1.5rem;
+    }
+
+    .repo-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 1.6rem;
+    }
+
+    .drive-callout {
+      background: rgba(42, 157, 143, 0.12);
+      border: 1px solid rgba(42, 157, 143, 0.42);
+      border-radius: 10px;
+      padding: 1.1rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .drive-callout p {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      margin: 0.45rem 0 0.9rem;
+    }
+
+    .dropzone {
+      border: 2px dashed rgba(198, 154, 92, 0.45);
+      background: var(--bg-primary);
+      border-radius: 10px;
+      padding: 1.3rem;
+      text-align: center;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .dropzone:hover,
+    .dropzone.dragover {
+      border-color: var(--accent-gold);
+      background: rgba(198, 154, 92, 0.08);
+    }
+
+    .file-list {
+      display: grid;
+      gap: 0.7rem;
+      margin-top: 1rem;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+
+    .file-item {
+      background: var(--bg-primary);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      padding: 0.75rem 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .file-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-width: 0;
+    }
+
+    .file-thumb {
+      width: 44px;
+      height: 44px;
+      border-radius: 6px;
+      object-fit: cover;
+      border: 1px solid rgba(198, 154, 92, 0.35);
+      background: #000;
+      flex-shrink: 0;
+    }
+
+    .file-icon-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 6px;
+      background: rgba(198, 154, 92, 0.16);
+      border: 1px solid rgba(198, 154, 92, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--accent-gold);
+      flex-shrink: 0;
+    }
+
+    .file-name {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .file-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .review-box {
+      margin-top: 1rem;
+      background: rgba(198, 154, 92, 0.1);
+      border: 1px solid rgba(198, 154, 92, 0.35);
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+      font-size: 0.84rem;
+    }
+
+    /* Simulador */
+    .sim-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 1.6rem;
+    }
+
+    .sim-disclaimer {
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fcd34d;
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      margin-bottom: 1.3rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+    }
+
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+      color: #e2e8f0;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: var(--bg-primary);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      color: var(--text-main);
+      padding: 0.65rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      transition: var(--transition);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent-gold);
+      outline: none;
+    }
+
+    .sim-output-box {
+      background: var(--bg-primary);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 10px;
+      padding: 1.15rem;
+      font-size: 0.88rem;
+    }
+
+    .code-equation {
+      background: #070b0f;
+      border: 1px solid rgba(198, 154, 92, 0.3);
+      padding: 0.75rem;
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem;
+      color: #a7f3d0;
+      word-break: break-word;
+      margin: 0.6rem 0 1rem;
+    }
+
+    .prisma-bars {
+      display: grid;
+      gap: 0.55rem;
+    }
+
+    .prisma-step {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg-secondary);
+      padding: 0.5rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.82rem;
+    }
+
+    /* Perfil Docente */
+    .docente-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 1.65rem;
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 1.65rem;
+    }
+
+    .docente-sidebar {
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+      padding-right: 1.5rem;
+    }
+
+    .docente-avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-gold), var(--accent-copper));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: #0b1117;
+      margin-bottom: 1rem;
+    }
+
+    .tag-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.75rem;
+    }
+
+    .skill-tag {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+    }
+
+    /* Formulario de Inscripción y Registro */
+    .registration-layout {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 1.65rem;
+    }
+
+    .reg-card, .history-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 1.6rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .error-msg {
+      color: var(--danger);
+      font-size: 0.8rem;
+      margin-top: 0.25rem;
+      display: none;
+    }
+
+    .form-group.has-error input,
+    .form-group.has-error select,
+    .form-group.has-error textarea {
+      border-color: var(--danger);
+    }
+
+    .form-group.has-error .error-msg {
+      display: block;
+    }
+
+    .status-banner {
+      padding: 0.9rem 1rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      margin-top: 1rem;
+      display: none;
+    }
+
+    .status-banner.success {
+      display: block;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #6ee7b7;
+    }
+
+    .status-banner.error {
+      display: block;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+    }
+
+    .status-banner.info {
+      display: block;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #bae6fd;
+    }
+
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+      display: none;
+    }
+
+    .is-loading .spinner {
+      display: inline-block;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .history-list {
+      display: grid;
+      gap: 0.75rem;
+      max-height: 320px;
+      overflow-y: auto;
+      margin: 1rem 0;
+    }
+
+    .history-item {
+      background: var(--bg-primary);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 8px;
+      padding: 0.85rem;
+      font-size: 0.85rem;
+    }
+
+    .history-item-header {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 600;
+      color: var(--accent-gold);
+      margin-bottom: 0.25rem;
+    }
+
+    .export-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: 1rem;
+    }
+
+    .summary-box {
+      margin-top: 0.9rem;
+      background: #070b0f;
+      border: 1px solid rgba(198, 154, 92, 0.3);
+      border-radius: 8px;
+      padding: 0.8rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.78rem;
+      color: #e2e8f0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      display: none;
+    }
+
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      background: var(--bg-secondary);
+      padding: 1.85rem 1.5rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .footer-logo-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 0.8rem;
+    }
+
+    .footer-logo-img {
+      width: 56px;
+      height: 68px;
+      object-fit: contain;
+      border-radius: 8px;
+      background-color: #000000;
+      padding: 3px;
+      border: 1px solid rgba(198, 154, 92, 0.35);
+    }
+
+    @media (max-width: 900px) {
+      .hero,
+      .repo-grid,
+      .sim-grid,
+      .docente-card,
+      .registration-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .docente-sidebar {
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        padding-right: 0;
+        padding-bottom: 1.25rem;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <div class="brand">
+        <img
+          src="Logo vertical.jpg"
+          alt="Logo vertical de Cedesur de Colombia"
+          class="brand-logo-img"
+          onerror="this.style.display='none'; document.getElementById('fallback-logo-header').style.display='block';"
+        />
+        <svg id="fallback-logo-header" style="display:none; width:44px; height:44px; flex-shrink:0;" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <circle cx="32" cy="14" r="6.5" fill="#c69a5c" />
+          <path d="M16 22C16 30.8366 23.1634 38 32 38C40.8366 38 48 30.8366 48 22" stroke="#c69a5c" stroke-width="5.5" stroke-linecap="round" />
+          <path d="M32 38V44" stroke="#c69a5c" stroke-width="5.5" stroke-linecap="round" />
+          <path d="M10 42C18 42 25 48 27 56" stroke="#c69a5c" stroke-width="5" stroke-linecap="round" />
+          <path d="M54 42C46 42 39 48 37 56" stroke="#c69a5c" stroke-width="5" stroke-linecap="round" />
+        </svg>
+        <div class="brand-text">
+          <h1>RSL- Cienciometría</h1>
+          <span>Certifica: Cedesur de Colombia</span>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <button type="button" class="nav-btn active" data-target="ruta-curso">Ruta Metodológica</button>
+        <button type="button" class="nav-btn" data-target="repositorio-archivos">Documentos y Drive</button>
+        <button type="button" class="nav-btn" data-target="simulador-rsl">Laboratorio Ilustrativo</button>
+        <button type="button" class="nav-btn" data-target="docente">Docente PhD</button>
+        <button type="button" class="nav-btn cta-nav" data-target="inscripcion">Inscribirse • US$235</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero + E-Card Académica -->
+  <section class="hero" aria-labelledby="hero-heading">
+    <div>
+      <div class="badge-pill">
+        <span>🎓 Formación Especializada Internacional</span>
+        <span>•</span>
+        <span class="price-pill">Inversión: US$235</span>
+      </div>
+      <h2 id="hero-heading">RSL- Cienciometría: Revisión Sistemática de Literatura con IA</h2>
+      <p class="lead">
+        Domina protocolos internacionales (PRISMA 2020), mapeo científico (Bibliometrix, VOSviewer, Tree of Science) y ecosistemas de Inteligencia Artificial para estructurar y postular tu manuscrito científico a revistas indexadas de alto impacto.
+      </p>
+
+      <div class="hero-meta-grid">
+        <div class="meta-box">
+          <span class="label">Fechas de Clase</span>
+          <span class="val">15 al 19 de Diciembre</span>
+        </div>
+        <div class="meta-box">
+          <span class="label">Horario Sincrónico</span>
+          <span class="val">7:00 PM – 10:00 PM (COL)</span>
+        </div>
+        <div class="meta-box">
+          <span class="label">Intensidad Certificada</span>
+          <span class="val">20 Horas (15h + 5h Asesoría)</span>
+        </div>
+        <div class="meta-box highlight-price">
+          <span class="label">Costo del Curso</span>
+          <span class="val">US$235</span>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <a href="#inscripcion" class="btn-primary">✍️ Inscribirme (US$235)</a>
+        <a href="https://wa.me/573125271993?text=Hola%20Dr.%20Hugo%20Semanate,%20deseo%20informaci%C3%B3n%20e%20inscripci%C3%B3n%20(US%24235)%20al%20programa%20RSL-%20Cienciometr%C3%ADa%20de%20Cedesur%20de%20Colombia." target="_blank" rel="noopener noreferrer" class="btn-secondary">
+          📱 WhatsApp: +57 312 527 1993
+        </a>
+      </div>
+    </div>
+
+    <!-- E-CARD ACADÉMICA -->
+    <aside class="ecard-wrapper" aria-label="E-Card Académica Oficial">
+      <div class="ecard-header">
+        <div class="ecard-brand-row">
+          <img
+            src="Logo vertical.jpg"
+            alt="Logo Cedesur de Colombia"
+            class="ecard-logo-img"
+            onerror="this.style.display='none';"
+          />
+          <span style="font-weight: 700; color: var(--accent-copper); letter-spacing: 0.04em;">CEDESUR DE COLOMBIA</span>
+        </div>
+        <span class="ecard-tag">US$235 • Oficial</span>
+      </div>
+      <h3 class="ecard-title">RSL- Cienciometría</h3>
+      <p class="ecard-subtitle">De la ecuación de búsqueda a la postulación en revistas indexadas</p>
+
+      <ul class="ecard-list">
+        <li>💵 <strong>Inversión total:</strong> US$235 (incluye certificación y asesoría).</li>
+        <li>✅ <strong>15 horas</strong> de talleres sincrónicos en vivo vía Google Meet.</li>
+        <li>✅ <strong>5 horas de asesoría personalizada</strong> 1 a 1 para postular tu artículo.</li>
+        <li>✅ <strong>Entregables:</strong> Material guía, plantillas, bitácora BIA y grabaciones.</li>
+        <li>✅ <strong>Certificación:</strong> Diploma institucional emitido por Cedesur de Colombia.</li>
+      </ul>
+
+      <div class="ecard-docente">
+        <span class="name">Dr. Hugo Alexander Semanate Quiñonez, PhD</span>
+        <span class="creds">Doctor en Desarrollo Sostenible • Editor en Jefe Revista CienciometriK • Par Evaluador Minciencias</span>
+      </div>
+
+      <div class="ecard-footer">
+        <span>📅 15–19 Dic | 19:00–22:00 (UTC-5)</span>
+        <span>💳 Valor: US$235</span>
+      </div>
+    </aside>
+  </section>
+
+  <main>
+    <!-- SECCIÓN 1: RUTA METODOLÓGICA -->
+    <section id="ruta-curso" class="section-block" aria-labelledby="ruta-heading">
+      <div class="section-header">
+        <span class="unit-num">Ruta Curricular • Sílabo Doctoral IDI-III</span>
+        <h3 id="ruta-heading">Ruta de Aprendizaje: 4 Unidades + Mentoría de Postulación</h3>
+        <p>Estructura teórico-práctica diseñada para producir un manuscrito de revisión sistemática con similitud &lt;10% y trazabilidad editorial.</p>
+      </div>
+
+      <div class="timeline-grid">
+        <article class="unit-card">
+          <div>
+            <span class="unit-num">Unidad 01 • Delimitación</span>
+            <h4>Estrategias Avanzadas de Búsqueda y Selección de Revistas</h4>
+            <ul class="unit-topics">
+              <li>Enfoques: RSL, Scoping Review, Metaanálisis, Bibliometría e Integrativa.</li>
+              <li>Tree of Science (ToS) y prevención ética de plagio / IAgiarismo.</li>
+              <li>Métricas SJR, Scopus, WoS, PlumX y selección de 3 revistas objetivo (Q1–Q4).</li>
+            </ul>
+          </div>
+          <div class="gema-badge">
+            <strong>Producto GEMA 1 (ESPACIO):</strong> Matriz comparativa de enfoques y selección de 3 revistas científicas.
+          </div>
+        </article>
+
+        <article class="unit-card">
+          <div>
+            <span class="unit-num">Unidad 02 • Metadatos e IA</span>
+            <h4>Criterios de Selección y Ecosistema de Investigación con IA</h4>
+            <ul class="unit-topics">
+              <li>Problematización, tesauros y ecuaciones booleanas avanzadas.</li>
+              <li>Extracción de metadatos: Scopus, WoS, Dimensions, OpenAlex y Crossref.</li>
+              <li>Sistematización en Bitácora Aumentada (BIA) y flujo ECIA.</li>
+            </ul>
+          </div>
+          <div class="gema-badge">
+            <strong>Producto GEMA 2 (MENTE):</strong> Ecuación validada y Bitácora de Revisión de Literatura (BIA).
+          </div>
+        </article>
+
+        <article class="unit-card">
+          <div>
+            <span class="unit-num">Unidad 03 • Cienciometría</span>
+            <h4>Síntesis Crítica e Identificación de Vacíos (Gaps)</h4>
+            <ul class="unit-topics">
+              <li>Mapeo científico con R-Bibliometrix, VOSviewer y Tree of Science.</li>
+              <li>Redes de coocurrencia, frentes de investigación y acoplamiento bibliográfico.</li>
+              <li>Síntesis crítica de hallazgos y detección de brechas teóricas.</li>
+            </ul>
+          </div>
+          <div class="gema-badge">
+            <strong>Productos GEMA 3 &amp; 4:</strong> Informe cienciométrico con mapas de conocimiento y brechas.
+          </div>
+        </article>
+
+        <article class="unit-card">
+          <div>
+            <span class="unit-num">Unidad 04 • Protocolo PRISMA</span>
+            <h4>Redacción Científica y Preparación Editorial</h4>
+            <ul class="unit-topics">
+              <li>Estructura IMRyD bajo directrices PRISMA 2020 / PRISMA-ScR.</li>
+              <li>Diseño de diagrama de flujo, tablas de síntesis y figuras de alto impacto.</li>
+              <li>Lista de chequeo de autores y adecuación a normas editoriales.</li>
+            </ul>
+          </div>
+          <div class="gema-badge">
+            <strong>Productos GEMA 5 &amp; 6:</strong> Manuscrito de RSL estructurado y listo para sometimiento.
+          </div>
+        </article>
+      </div>
+
+      <div class="mentoring-banner">
+        <div>
+          <h4 style="color: #fff; font-size: 1.1rem; margin-bottom: 0.25rem;">🎯 Componente Diferencial: 5 Horas de Asesoría Personalizada (Incluido en US$235)</h4>
+          <p style="color: #cbd5e1; font-size: 0.9rem; max-width: 72ch;">
+            Acompañamiento individual posterior a las sesiones grupales para revisar tu ecuación de búsqueda, depurar visualizaciones cienciométricas, verificar porcentaje de similitud y realizar la postulación efectiva en la plataforma editorial de la revista seleccionada.
+          </p>
+        </div>
+        <a href="#inscripcion" class="btn-primary">Agendar mi cupo • US$235</a>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: REPOSITORIO DRIVE Y CARGA LOCAL DE SOPORTES -->
+    <section id="repositorio-archivos" class="section-block" aria-labelledby="repo-heading">
+      <div class="section-header">
+        <span class="unit-num">Gestión Documental y Revisión Humana</span>
+        <h3 id="repo-heading">Repositorio Google Drive y Carga de Soportes (Imágenes, PDF, Word, Excel)</h3>
+        <p>Abre la carpeta compartida en una pestaña aparte para descargar o cargar copias y selecciona aquí tus archivos locales para revisión.</p>
+      </div>
+
+      <div class="repo-grid">
+        <div class="repo-card">
+          <h4 style="color: #fff; font-size: 1.1rem; margin-bottom: 0.5rem;">📁 Carpeta Compartida en Google Drive</h4>
+          <div class="drive-callout">
+            <strong style="color: #99f6e4; font-size: 0.9rem;">Se abre por separado (sin acceso automático):</strong>
+            <p>
+              La carpeta de Google Drive se abre en una ventana o pestaña independiente para que descargues materiales o cargues tus copias allí. Este widget incrustado no consulta ni sincroniza Google Drive automáticamente; luego selecciona los archivos locales en el panel de la derecha.
+            </p>
+            <a
+              href="https://drive.google.com/drive/folders/1iHY8VuE0PR93qYWye3nSprVFzoGzZLxp?usp=sharing"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-primary"
+              style="width: 100%; justify-content: center;"
+            >
+              🔗 Abrir Carpeta en Google Drive
+            </a>
+          </div>
+
+          <div style="font-size: 0.84rem; color: var(--text-muted); display: grid; gap: 0.45rem;">
+            <span>• <strong>Formatos admitidos:</strong> Imágenes (JPG, PNG, WEBP, GIF), PDF (.pdf), Word (.doc, .docx) y Excel (.xls, .xlsx, .csv).</span>
+            <span>• <strong>Compatibilidad Google Sites:</strong> Los registros y soportes se gestionan en memoria de sesión (con respaldo seguro si el navegador permite <code>window.name</code>) para evitar errores de <code>localStorage</code> en <code>iframe</code>.</span>
+          </div>
+        </div>
+
+        <div class="repo-card">
+          <h4 style="color: #fff; font-size: 1.1rem; margin-bottom: 0.5rem;">📎 Seleccionar Copia Local de Soportes y Documentos</h4>
+
+          <div
+            id="file-dropzone"
+            class="dropzone"
+            tabindex="0"
+            role="button"
+            aria-label="Seleccionar o arrastrar imágenes y documentos PDF, Word o Excel"
+          >
+            <p style="font-weight: 600; color: var(--accent-gold); margin-bottom: 0.25rem;">
+              Haz clic para seleccionar archivos o arrástralos aquí
+            </p>
+            <p style="font-size: 0.82rem; color: var(--text-muted);">
+              Imágenes (JPG, PNG, WEBP, GIF), PDF, Word (.doc/.docx) y Excel (.xls/.xlsx/.csv) • Máx. 25 MB por archivo
+            </p>
+            <input
+              type="file"
+              id="local-file-input"
+              class="sr-only"
+              multiple
+              accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.csv,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv"
+            />
+          </div>
+
+          <div id="file-loading-state" class="status-banner info" role="status" aria-live="polite" style="display: none;">
+            <span class="spinner" style="display: inline-block; vertical-align: middle; margin-right: 0.5rem;"></span>
+            Procesando metadatos y verificando formatos de los archivos seleccionados...
+          </div>
+
+          <div id="file-error-banner" class="status-banner error" role="alert" aria-live="assertive"></div>
+
+          <div id="selected-files-list" class="file-list" aria-live="polite">
+            <div class="file-item" style="justify-content: center; color: var(--text-muted); font-size: 0.84rem;">
+              Aún no has seleccionado copias locales de imágenes o documentos.
+            </div>
+          </div>
+
+          <div class="review-box">
+            <label style="display: flex; align-items: flex-start; gap: 0.6rem; cursor: pointer; color: #e2e8f0;">
+              <input type="checkbox" id="chk-human-review-docs" style="width: auto; margin-top: 0.25rem;" />
+              <span>
+                <strong>Revisión humana verificada:</strong> Confirmo que he revisado manualmente los nombres, formatos y contenidos de los archivos locales seleccionados antes de vincularlos a mi registro.
+              </span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: LABORATORIO ILUSTRATIVO INTERACTIVO -->
+    <section id="simulador-rsl" class="section-block" aria-labelledby="sim-heading">
+      <div class="section-header">
+        <span class="unit-num">Demostración Metodológica Interactiva</span>
+        <h3 id="sim-heading">Laboratorio Ilustrativo: Generador de Ecuación y Flujo PRISMA</h3>
+        <p>Explora cómo se estructura una ecuación booleana y una proyección de cribado documental en el curso.</p>
+      </div>
+
+      <div class="sim-panel">
+        <div class="sim-disclaimer" role="note">
+          <span aria-hidden="true">⚠️</span>
+          <div>
+            <strong>Nota de transparencia metodológica:</strong> Los volúmenes de registros y métricas mostrados en este módulo son <strong>datos ilustrativos simulados</strong> con fines exclusivamente pedagógicos para demostrar la lógica de búsqueda y cribado PRISMA. No constituyen una consulta en tiempo real a Scopus o Web of Science ni una evaluación real de manuscrito.
+          </div>
+        </div>
+
+        <div class="sim-grid">
+          <div>
+            <div class="form-group">
+              <label for="sim-topic">1. Tema o fenómeno central de investigación</label>
+              <input type="text" id="sim-topic" value="circular bioeconomy" placeholder="Ej. circular bioeconomy, artificial intelligence in education" />
+            </div>
+            <div class="form-group">
+              <label for="sim-context">2. Sector, población o contexto de aplicación</label>
+              <input type="text" id="sim-context" value="coffee supply chain" placeholder="Ej. coffee supply chain, higher education" />
+            </div>
+            <div class="form-group">
+              <label for="sim-approach">3. Enfoque metodológico de revisión</label>
+              <select id="sim-approach">
+                <option value="RSL + Cienciometría (PRISMA 2020)">RSL + Cienciometría (PRISMA 2020)</option>
+                <option value="Scoping Review (PRISMA-ScR)">Scoping Review (PRISMA-ScR)</option>
+                <option value="Análisis Bibliométrico (ToS + Bibliometrix)">Análisis Bibliométrico (ToS + Bibliometrix)</option>
+              </select>
+            </div>
+            <button type="button" id="btn-run-sim" class="btn-secondary">
+              <span class="spinner" id="sim-spinner" aria-hidden="true"></span>
+              <span>⚙️ Generar Vista Previa Ilustrativa</span>
+            </button>
+          </div>
+
+          <div class="sim-output-box" aria-live="polite">
+            <strong style="color: var(--accent-gold); font-size: 0.85rem;">ECUACIÓN BOOLEANA ESTRUCTURADA (TITLE-ABS-KEY):</strong>
+            <div class="code-equation" id="sim-equation-out">
+              TITLE-ABS-KEY(("circular bioeconomy") AND ("coffee supply chain") AND ("systematic review" OR "bibliometric*" OR "scientometric*")) AND PUBYEAR &gt; 2015 AND (LIMIT-TO(DOCTYPE, "ar") OR LIMIT-TO(DOCTYPE, "re"))
+            </div>
+
+            <strong style="color: var(--accent-teal); font-size: 0.85rem; display: block; margin-bottom: 0.5rem;">
+              PROYECCIÓN ILUSTRATIVA DE CRIBADO PRISMA (SIMULACIÓN):
+            </strong>
+            <div class="prisma-bars" id="sim-prisma-out">
+              <div class="prisma-step"><span>1. Identificación (Scopus + WoS + OpenAlex)</span><strong>482 registros (ilustrativo)</strong></div>
+              <div class="prisma-step"><span>2. Depuración de duplicados (R / Zotero)</span><strong>318 registros únicos</strong></div>
+              <div class="prisma-step"><span>3. Cribado título y resumen (Criterios inclusión)</span><strong>94 elegibles</strong></div>
+              <div class="prisma-step"><span>4. Muestra final síntesis crítica y ToS</span><strong>46 artículos incluidos</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 4: PERFIL DEL DOCENTE -->
+    <section id="docente" class="section-block" aria-labelledby="docente-heading">
+      <div class="section-header">
+        <span class="unit-num">Dirección Académica</span>
+        <h3 id="docente-heading">Docente e Investigador a Cargo</h3>
+      </div>
+
+      <div class="docente-card">
+        <div class="docente-sidebar">
+          <div class="docente-avatar" aria-hidden="true">HS</div>
+          <h4 style="color: #fff; font-size: 1.2rem; margin-bottom: 0.25rem;">Hugo Alexander Semanate Quiñonez, PhD</h4>
+          <p style="color: var(--accent-gold); font-size: 0.88rem; font-weight: 600; margin-bottom: 0.85rem;">
+            Director Ejecutivo — Cedesur de Colombia
+          </p>
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.85rem;">
+            Docente de Posgrado en Doctorado en Administración de Negocios (Universidad Peruana Unión), Instructor Investigador SENNOVA (SENA) y Docente Universitario (UNIMINUTO).
+          </p>
+          <div style="font-size: 0.84rem; color: #cbd5e1; display: grid; gap: 0.35rem;">
+            <span>📧 researchyachay@gmail.com</span>
+            <span>📧 hasemanateq@unal.edu.co</span>
+            <span>📱 +57 312 527 1993</span>
+          </div>
+        </div>
+
+        <div>
+          <h5 style="color: var(--accent-gold); font-size: 0.92rem; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.5rem;">
+            Trayectoria Académica y Científica
+          </h5>
+          <ul class="unit-topics" style="margin-bottom: 1.15rem;">
+            <li><strong>Doctor en Desarrollo Sostenible</strong> (Tesis Laureada, Universidad de Manizales), Magíster en Desarrollo Sustentable y Gestión Ambiental (UD) y Administrador de Empresas (UNAL).</li>
+            <li><strong>Coordinador y Editor en Jefe</strong> de la Revista de divulgación científica <em>CienciometriK</em> (ISSN: 2981-5533) y Par Evaluador reconocido por Minciencias (2024–2026).</li>
+            <li><strong>Autor de artículos indexados</strong> en cienciometría, etnoeducación, servitización y sostenibilidad en revistas internacionales (<em>La Granja</em>, <em>Económicas CUC</em>, <em>Revista Agroalimentaria</em>, <em>Informador Técnico</em>).</li>
+            <li><strong>Mentor K4C UNESCO</strong> (Universidad de los Andes) y líder del Grupo de Investigación GIDT y Colectivo CIPEP.</li>
+          </ul>
+
+          <h5 style="color: var(--accent-gold); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.04em;">
+            Ecosistema de Herramientas Dominadas en el Curso
+          </h5>
+          <div class="tag-cloud">
+            <span class="skill-tag">PRISMA 2020</span>
+            <span class="skill-tag">R-Bibliometrix</span>
+            <span class="skill-tag">VOSviewer</span>
+            <span class="skill-tag">Tree of Science (ToS)</span>
+            <span class="skill-tag">Scopus &amp; Web of Science</span>
+            <span class="skill-tag">OpenAlex &amp; Dimensions</span>
+            <span class="skill-tag">MAXQDA &amp; NVivo</span>
+            <span class="skill-tag">Zotero &amp; Citavi</span>
+            <span class="skill-tag">Claude / Gemini / AI Studio</span>
+            <span class="skill-tag">Control Similitud &amp; IAgiarismo</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 5: FORMULARIO DE INSCRIPCIÓN Y COMPROBANTES -->
+    <section id="inscripcion" class="section-block" aria-labelledby="inscripcion-heading">
+      <div class="section-header">
+        <span class="unit-num">Admisiones Abiertas • Inversión: US$235</span>
+        <h3 id="inscripcion-heading">Formulario de Inscripción — RSL- Cienciometría</h3>
+        <p>Completa tus datos para generar tu comprobante de preinscripción (<strong>US$235</strong>), copiar o exportar tu resumen y enviarlo por WhatsApp a Cedesur de Colombia.</p>
+      </div>
+
+      <div class="registration-layout">
+        <div class="reg-card">
+          <form id="enrollment-form" novalidate>
+            <div class="form-row">
+              <div class="form-group" id="grp-nombre">
+                <label for="reg-nombre">Nombre completo *</label>
+                <input type="text" id="reg-nombre" name="nombre" required placeholder="Ej. Dra. María Fernanda López" autocomplete="name" />
+                <span class="error-msg">Por favor ingresa tu nombre completo (mínimo 3 caracteres).</span>
+              </div>
+
+              <div class="form-group" id="grp-documento">
+                <label for="reg-documento">Identificación (Cédula / Pasaporte) *</label>
+                <input type="text" id="reg-documento" name="documento" required placeholder="Ej. 1075234890" />
+                <span class="error-msg">Ingresa un número de documento válido.</span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group" id="grp-email">
+                <label for="reg-email">Correo electrónico institucional o personal *</label>
+                <input type="email" id="reg-email" name="email" required placeholder="investigador@universidad.edu.co" autocomplete="email" />
+                <span class="error-msg">Ingresa un correo electrónico válido.</span>
+              </div>
+
+              <div class="form-group" id="grp-telefono">
+                <label for="reg-telefono">Celular / WhatsApp (con indicativo) *</label>
+                <input type="tel" id="reg-telefono" name="telefono" required placeholder="Ej. +57 300 123 4567" autocomplete="tel" />
+                <span class="error-msg">Ingresa un número de contacto válido.</span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group" id="grp-perfil">
+                <label for="reg-perfil">Perfil académico actual *</label>
+                <select id="reg-perfil" name="perfil" required>
+                  <option value="">Selecciona tu perfil...</option>
+                  <option value="Estudiante de Doctorado">Estudiante de Doctorado</option>
+                  <option value="Estudiante de Maestría">Estudiante de Maestría</option>
+                  <option value="Docente / Investigador Universitario">Docente / Investigador Universitario</option>
+                  <option value="Integrante Semillero / Grupo Investigación">Integrante Semillero / Grupo Investigación</option>
+                  <option value="Profesional / Consultor I+D+i">Profesional / Consultor I+D+i</option>
+                </select>
+                <span class="error-msg">Selecciona tu perfil académico.</span>
+              </div>
+
+              <div class="form-group" id="grp-institucion">
+                <label for="reg-institucion">Universidad o Institución *</label>
+                <input type="text" id="reg-institucion" name="institucion" required placeholder="Ej. Universidad Nacional / SENA" />
+                <span class="error-msg">Indica tu institución o filiación.</span>
+              </div>
+            </div>
+
+            <div class="form-group" id="grp-tema">
+              <label for="reg-tema">Tema tentativo de artículo de RSL o revista objetivo *</label>
+              <textarea id="reg-tema" name="tema" rows="3" required placeholder="Describe brevemente el tema de revisión que deseas trabajar en las 5 horas de asesoría personalizada..."></textarea>
+              <span class="error-msg">Describe brevemente tu temática de interés (mínimo 10 caracteres).</span>
+            </div>
+
+            <div class="form-group" id="grp-acepto">
+              <label style="display: flex; align-items: flex-start; gap: 0.6rem; font-weight: 400; cursor: pointer;">
+                <input type="checkbox" id="reg-acepto" required style="width: auto; margin-top: 0.25rem;" />
+                <span><strong>Revisión humana y conformidad:</strong> He verificado mis datos personales, confirmo disponibilidad para las sesiones del <strong>15 al 19 de diciembre (7:00 PM – 10:00 PM hora Colombia)</strong> vía Google Meet y acepto la inversión de <strong>US$235</strong>.</span>
+              </label>
+              <span class="error-msg">Debes confirmar la revisión de tus datos, horario e inversión para inscribirte.</span>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 0.85rem; margin-top: 1.25rem;">
+              <button type="submit" id="btn-submit-reg" class="btn-primary">
+                <span class="spinner" aria-hidden="true"></span>
+                <span>✅ Registrar Inscripción (US$235)</span>
+              </button>
+              <button type="button" id="btn-whatsapp-direct" class="btn-secondary">
+                📲 Enviar Ficha por WhatsApp
+              </button>
+            </div>
+
+            <div id="reg-status" class="status-banner" role="status" aria-live="polite"></div>
+            <pre id="reg-summary-box" class="summary-box" tabindex="0"></pre>
+          </form>
+        </div>
+
+        <aside class="history-card" aria-labelledby="history-heading">
+          <h4 id="history-heading" style="color: #fff; font-size: 1.15rem; margin-bottom: 0.35rem;">
+            📋 Registro de Sesión y Respaldo de Comprobantes
+          </h4>
+          <p style="font-size: 0.85rem; color: var(--text-muted);">
+            Diseñado para funcionar dentro del <code>iframe</code> de Google Sites sin depender de <code>localStorage</code> ni almacenar claves o credenciales.
+          </p>
+
+          <div id="history-list" class="history-list" aria-live="polite"></div>
+
+          <div class="export-actions">
+            <button type="button" id="btn-copy-summary" class="btn-secondary" style="font-size: 0.83rem; padding: 0.55rem 0.9rem;">
+              📋 Copiar Resumen
+            </button>
+            <button type="button" id="btn-export-json" class="btn-secondary" style="font-size: 0.83rem; padding: 0.55rem 0.9rem;">
+              ⬇️ JSON
+            </button>
+            <button type="button" id="btn-export-csv" class="btn-secondary" style="font-size: 0.83rem; padding: 0.55rem 0.9rem;">
+              📊 CSV
+            </button>
+            <button type="button" id="btn-clear-history" class="btn-secondary" style="font-size: 0.83rem; padding: 0.55rem 0.9rem; color: #fca5a5;">
+              🗑️ Limpiar
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-logo-wrap">
+      <img
+        src="Logo vertical.jpg"
+        alt="Logo vertical Cedesur de Colombia"
+        class="footer-logo-img"
+        onerror="this.parentElement.style.display='none';"
+      />
+    </div>
+    <p style="color: var(--text-main); font-weight: 600; margin-bottom: 0.3rem;">
+      Cedesur de Colombia — Corporación para el Desarrollo Sustentable del Sur de Colombia
+    </p>
+    <p>
+      RSL- Cienciometría (20h • US$235) • Docente: Dr. Hugo Alexander Semanate Quiñonez, PhD • Celular / WhatsApp: +57 312 527 1993 • Correo: researchyachay@gmail.com
+    </p>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const COURSE_PRICE = "US$235";
+      const MAX_FILE_BYTES = 25 * 1024 * 1024; // 25 MB
+      const WINDOW_NAME_PREFIX = "CEDESUR_RSL_SITES_V1:";
+
+      let sessionRecords = [];
+
+      function loadSessionRecords() {
+        try {
+          if (typeof window.name === "string" && window.name.startsWith(WINDOW_NAME_PREFIX)) {
+            const raw = window.name.slice(WINDOW_NAME_PREFIX.length);
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) {
+              sessionRecords = parsed;
+            }
+          }
+        } catch (_) {
+          sessionRecords = [];
+        }
+      }
+
+      function persistSessionRecords(items) {
+        sessionRecords = items;
+        try {
+          if (typeof window.name === "string") {
+            const serialized = WINDOW_NAME_PREFIX + JSON.stringify(items);
+            if (serialized.length < 1500000) {
+              window.name = serialized;
+            }
+          }
+        } catch (_) {}
+      }
+
+      loadSessionRecords();
+
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          const targetId = btn.getAttribute("data-target");
+          const targetEl = document.getElementById(targetId);
+          if (targetEl) {
+            targetEl.scrollIntoView({ behavior: "smooth" });
+          }
+        });
+      });
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#039;");
+      }
+
+      const dropzone = document.getElementById("file-dropzone");
+      const fileInput = document.getElementById("local-file-input");
+      const fileLoadingBanner = document.getElementById("file-loading-state");
+      const fileErrorBanner = document.getElementById("file-error-banner");
+      const selectedFilesListEl = document.getElementById("selected-files-list");
+      let loadedFiles = [];
+
+      const ALLOWED_EXTENSIONS = ["jpg", "jpeg", "png", "webp", "gif", "pdf", "doc", "docx", "xls", "xlsx", "csv"];
+
+      function formatBytes(bytes) {
+        if (bytes === 0) return "0 B";
+        const k = 1024;
+        const sizes = ["B", "KB", "MB", "GB"];
+        const i = Math.floor(Math.log(bytes) / Math.log(k));
+        return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + " " + sizes[i];
+      }
+
+      function getFileExtension(filename) {
+        const parts = filename.split(".");
+        return parts.length > 1 ? parts.pop().toLowerCase() : "";
+      }
+
+      function renderLoadedFiles() {
+        if (loadedFiles.length === 0) {
+          selectedFilesListEl.innerHTML = `
+            <div class="file-item" style="justify-content: center; color: var(--text-muted); font-size: 0.84rem;">
+              Aún no has seleccionado copias locales de imágenes o documentos.
+            </div>
+          `;
+          return;
+        }
+
+        selectedFilesListEl.innerHTML = loadedFiles
+          .map((f, idx) => {
+            const visual = f.previewUrl
+              ? `<img src="${f.previewUrl}" alt="Vista previa de ${escapeHtml(f.name)}" class="file-thumb" />`
+              : `<div class="file-icon-badge">${escapeHtml(f.ext.toUpperCase())}</div>`;
+
+            return `
+              <div class="file-item">
+                <div class="file-meta">
+                  ${visual}
+                  <div style="min-width: 0;">
+                    <div class="file-name" title="${escapeHtml(f.name)}">${escapeHtml(f.name)}</div>
+                    <div class="file-sub">${escapeHtml(f.category)} • ${escapeHtml(f.sizeFormatted)} • Verificado localmente</div>
+                  </div>
+                </div>
+                <button type="button" class="btn-secondary" data-remove-file="${idx}" style="padding: 0.35rem 0.65rem; font-size: 0.78rem; color: #fca5a5;">
+                  Quitar
+                </button>
+              </div>
+            `;
+          })
+          .join("");
+
+        selectedFilesListEl.querySelectorAll("[data-remove-file]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const index = Number(btn.getAttribute("data-remove-file"));
+            const removed = loadedFiles.splice(index, 1)[0];
+            if (removed && removed.previewUrl) {
+              URL.revokeObjectURL(removed.previewUrl);
+            }
+            renderLoadedFiles();
+          });
+        });
+      }
+
+      function handleFiles(fileList) {
+        fileErrorBanner.className = "status-banner error";
+        fileErrorBanner.textContent = "";
+
+        if (!fileList || fileList.length === 0) return;
+
+        fileLoadingBanner.style.display = "block";
+
+        setTimeout(() => {
+          const errors = [];
+
+          Array.from(fileList).forEach((file) => {
+            const ext = getFileExtension(file.name);
+            if (!ALLOWED_EXTENSIONS.includes(ext)) {
+              errors.push(`"${file.name}" tiene un formato no admitido (.${ext || "sin extensión"}). Usa imágenes, PDF, Word o Excel.`);
+              return;
+            }
+            if (file.size > MAX_FILE_BYTES) {
+              errors.push(`"${file.name}" supera el límite de 25 MB (${formatBytes(file.size)}).`);
+              return;
+            }
+
+            let category = "Documento";
+            let previewUrl = null;
+            if (["jpg", "jpeg", "png", "webp", "gif"].includes(ext)) {
+              category = "Imagen";
+              previewUrl = URL.createObjectURL(file);
+            } else if (ext === "pdf") {
+              category = "Documento PDF";
+            } else if (["doc", "docx"].includes(ext)) {
+              category = "Documento Word";
+            } else if (["xls", "xlsx", "csv"].includes(ext)) {
+              category = "Hoja de Cálculo Excel";
+            }
+
+            loadedFiles.push({
+              name: file.name,
+              ext: ext,
+              category: category,
+              sizeBytes: file.size,
+              sizeFormatted: formatBytes(file.size),
+              previewUrl: previewUrl,
+            });
+          });
+
+          fileLoadingBanner.style.display = "none";
+          renderLoadedFiles();
+
+          if (errors.length > 0) {
+            fileErrorBanner.textContent = errors.join(" ");
+            fileErrorBanner.className = "status-banner error";
+          }
+        }, 300);
+      }
+
+      dropzone.addEventListener("click", () => fileInput.click());
+      dropzone.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          fileInput.click();
+        }
+      });
+
+      fileInput.addEventListener("change", (e) => {
+        handleFiles(e.target.files);
+        fileInput.value = "";
+      });
+
+      dropzone.addEventListener("dragover", (e) => {
+        e.preventDefault();
+        dropzone.classList.add("dragover");
+      });
+
+      dropzone.addEventListener("dragleave", () => {
+        dropzone.classList.remove("dragover");
+      });
+
+      dropzone.addEventListener("drop", (e) => {
+        e.preventDefault();
+        dropzone.classList.remove("dragover");
+        handleFiles(e.dataTransfer.files);
+      });
+
+      const btnRunSim = document.getElementById("btn-run-sim");
+      const topicInput = document.getElementById("sim-topic");
+      const contextInput = document.getElementById("sim-context");
+      const approachSelect = document.getElementById("sim-approach");
+      const equationOut = document.getElementById("sim-equation-out");
+      const prismaOut = document.getElementById("sim-prisma-out");
+
+      function updateSimulation() {
+        btnRunSim.classList.add("is-loading");
+        btnRunSim.disabled = true;
+
+        setTimeout(() => {
+          const rawTopic = topicInput.value.trim() || "sustainable development";
+          const rawContext = contextInput.value.trim() || "higher education";
+          const approach = approachSelect.value;
+
+          const cleanTopic = rawTopic.replace(/["<>]/g, "");
+          const cleanContext = rawContext.replace(/["<>]/g, "");
+
+          let methodTerms = '"systematic review" OR "bibliometric*" OR "scientometric*"';
+          if (approach.includes("Scoping")) {
+            methodTerms = '"scoping review" OR "mapping review" OR "evidence map"';
+          } else if (approach.includes("Bibliométrico")) {
+            methodTerms = '"bibliometric*" OR "scientometric*" OR "science mapping"';
+          }
+
+          equationOut.textContent = `TITLE-ABS-KEY(("${cleanTopic}") AND ("${cleanContext}") AND (${methodTerms})) AND PUBYEAR > 2015 AND (LIMIT-TO(DOCTYPE, "ar") OR LIMIT-TO(DOCTYPE, "re"))`;
+
+          const seed = (cleanTopic.length * 17 + cleanContext.length * 13) % 300;
+          const identified = 320 + seed;
+          const deduplicated = Math.round(identified * 0.68);
+          const screened = Math.round(deduplicated * 0.31);
+          const included = Math.max(18, Math.round(screened * 0.48));
+
+          prismaOut.innerHTML = `
+            <div class="prisma-step"><span>1. Identificación (Scopus + WoS + OpenAlex)</span><strong>${identified} registros (ilustrativo)</strong></div>
+            <div class="prisma-step"><span>2. Depuración de duplicados (R / Zotero)</span><strong>${deduplicated} registros únicos</strong></div>
+            <div class="prisma-step"><span>3. Cribado título y resumen (${escapeHtml(approach)})</span><strong>${screened} elegibles</strong></div>
+            <div class="prisma-step"><span>4. Muestra final síntesis crítica y ToS</span><strong>${included} artículos incluidos</strong></div>
+          `;
+
+          btnRunSim.classList.remove("is-loading");
+          btnRunSim.disabled = false;
+        }, 250);
+      }
+
+      btnRunSim.addEventListener("click", updateSimulation);
+
+      const form = document.getElementById("enrollment-form");
+      const btnSubmit = document.getElementById("btn-submit-reg");
+      const btnWhatsappDirect = document.getElementById("btn-whatsapp-direct");
+      const statusBanner = document.getElementById("reg-status");
+      const summaryBox = document.getElementById("reg-summary-box");
+      const historyListEl = document.getElementById("history-list");
+
+      function formatRecordSummary(r) {
+        return [
+          `Programa: RSL- Cienciometría (20 horas) • Certifica: Cedesur de Colombia`,
+          `Inversión: ${r.costo || COURSE_PRICE} • Código: ${r.codigo}`,
+          `Participante: ${r.nombre} (ID: ${r.documento})`,
+          `Contacto: ${r.email} | ${r.telefono}`,
+          `Perfil: ${r.perfil} — ${r.institucion}`,
+          `Tema RSL: ${r.tema}`,
+          `Soportes locales: ${(r.archivosAdjuntos && r.archivosAdjuntos.length > 0) ? r.archivosAdjuntos.join(", ") : "Ninguno"}`,
+          `Horario: 15 al 19 de diciembre (7:00 PM - 10:00 PM COL) + 5h asesoría`,
+        ].join("\n");
+      }
+
+      function renderHistory() {
+        if (sessionRecords.length === 0) {
+          historyListEl.innerHTML = `
+            <div class="history-item" style="color: var(--text-muted); text-align: center;">
+              Aún no hay inscripciones registradas en esta sesión. Completa el formulario para generar tu comprobante (${COURSE_PRICE}).
+            </div>
+          `;
+          return;
+        }
+
+        historyListEl.innerHTML = sessionRecords
+          .map(
+            (item) => `
+            <div class="history-item">
+              <div class="history-item-header">
+                <span>${escapeHtml(item.nombre)}</span>
+                <span>${escapeHtml(item.codigo)} • ${escapeHtml(item.costo || COURSE_PRICE)}</span>
+              </div>
+              <div style="color: #cbd5e1; margin-bottom: 0.2rem;">
+                <strong>Perfil:</strong> ${escapeHtml(item.perfil)} • <strong>Institución:</strong> ${escapeHtml(item.institucion)}
+              </div>
+              <div style="color: var(--text-muted); font-size: 0.8rem;">
+                <strong>Tema RSL:</strong> ${escapeHtml(item.tema)}
+              </div>
+              <div style="color: var(--text-muted); font-size: 0.78rem; margin-top: 0.2rem;">
+                <strong>Soportes locales:</strong> ${item.archivosAdjuntos && item.archivosAdjuntos.length > 0 ? escapeHtml(item.archivosAdjuntos.join(", ")) : "Ninguno seleccionado"}
+              </div>
+              <div style="color: var(--accent-teal); font-size: 0.76rem; margin-top: 0.3rem;">
+                Registrado: ${escapeHtml(item.fechaRegistro)} | 15–19 Dic (20h) • ${escapeHtml(item.costo || COURSE_PRICE)}
+              </div>
+            </div>
+          `
+          )
+          .join("");
+      }
+
+      function showStatus(message, type) {
+        statusBanner.textContent = message;
+        statusBanner.className = `status-banner ${type}`;
+      }
+
+      function validateForm() {
+        let isValid = true;
+
+        const fields = [
+          { id: "reg-nombre", grp: "grp-nombre", check: (v) => v.trim().length >= 3 },
+          { id: "reg-documento", grp: "grp-documento", check: (v) => v.trim().length >= 5 },
+          { id: "reg-email", grp: "grp-email", check: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) },
+          { id: "reg-telefono", grp: "grp-telefono", check: (v) => v.replace(/\D/g, "").length >= 7 },
+          { id: "reg-perfil", grp: "grp-perfil", check: (v) => v.trim() !== "" },
+          { id: "reg-institucion", grp: "grp-institucion", check: (v) => v.trim().length >= 2 },
+          { id: "reg-tema", grp: "grp-tema", check: (v) => v.trim().length >= 10 },
+        ];
+
+        fields.forEach((f) => {
+          const el = document.getElementById(f.id);
+          const grp = document.getElementById(f.grp);
+          if (!f.check(el.value)) {
+            grp.classList.add("has-error");
+            isValid = false;
+          } else {
+            grp.classList.remove("has-error");
+          }
+        });
+
+        const chkAcepto = document.getElementById("reg-acepto");
+        const grpAcepto = document.getElementById("grp-acepto");
+        if (!chkAcepto.checked) {
+          grpAcepto.classList.add("has-error");
+          isValid = false;
+        } else {
+          grpAcepto.classList.remove("has-error");
+        }
+
+        return isValid;
+      }
+
+      function buildWhatsAppUrl(record) {
+        const filesSummary =
+          record.archivosAdjuntos && record.archivosAdjuntos.length > 0
+            ? record.archivosAdjuntos.join(", ")
+            : "Sin soportes locales";
+
+        const text = [
+          `*PREINSCRIPCIÓN RSL- CIENCIOMETRÍA*`,
+          `*Certifica:* Cedesur de Colombia`,
+          `*Inversión:* ${COURSE_PRICE}`,
+          `*Código:* ${record.codigo}`,
+          `*Participante:* ${record.nombre}`,
+          `*Documento:* ${record.documento}`,
+          `*Correo:* ${record.email}`,
+          `*Teléfono:* ${record.telefono}`,
+          `*Perfil:* ${record.perfil} (${record.institucion})`,
+          `*Tema RSL:* ${record.tema}`,
+          `*Soportes verificados:* ${filesSummary}`,
+          `*Horario:* 15 al 19 de diciembre, 7:00 - 10:00 PM (COL) + 5h asesoría.`,
+        ].join("\n");
+
+        return `https://wa.me/573125271993?text=${encodeURIComponent(text)}`;
+      }
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        statusBanner.className = "status-banner";
+
+        if (!validateForm()) {
+          showStatus("Por favor corrige los campos marcados en rojo antes de continuar.", "error");
+          return;
+        }
+
+        if (loadedFiles.length > 0 && !document.getElementById("chk-human-review-docs").checked) {
+          showStatus("Has seleccionado soportes locales; marca la casilla de «Revisión humana verificada» en la sección Documentos y Drive antes de registrar.", "error");
+          document.getElementById("chk-human-review-docs").focus();
+          return;
+        }
+
+        btnSubmit.classList.add("is-loading");
+        btnSubmit.disabled = true;
+
+        setTimeout(() => {
+          const code = "RSL-" + Math.floor(100000 + Math.random() * 900000);
+          const record = {
+            codigo: code,
+            curso: "RSL- Cienciometría (20 horas)",
+            costo: COURSE_PRICE,
+            certifica: "Cedesur de Colombia",
+            docente: "Dr. Hugo Alexander Semanate Quiñonez, PhD",
+            fechas: "15 al 19 de diciembre (7:00 PM - 10:00 PM hora Colombia) + 5 horas asesoría personalizada",
+            nombre: document.getElementById("reg-nombre").value.trim(),
+            documento: document.getElementById("reg-documento").value.trim(),
+            email: document.getElementById("reg-email").value.trim(),
+            telefono: document.getElementById("reg-telefono").value.trim(),
+            perfil: document.getElementById("reg-perfil").value,
+            institucion: document.getElementById("reg-institucion").value.trim(),
+            tema: document.getElementById("reg-tema").value.trim(),
+            archivosAdjuntos: loadedFiles.map((f) => `${f.name} (${f.sizeFormatted})`),
+            revisionHumanaConfirmada: true,
+            fechaRegistro: new Date().toLocaleString("es-CO"),
+          };
+
+          const updated = [record, ...sessionRecords];
+          persistSessionRecords(updated);
+          renderHistory();
+
+          summaryBox.textContent = formatRecordSummary(record);
+          summaryBox.style.display = "block";
+
+          btnSubmit.classList.remove("is-loading");
+          btnSubmit.disabled = false;
+
+          showStatus(
+            `¡Inscripción registrada! Código: ${record.codigo} • Inversión: ${COURSE_PRICE}. Puedes copiar el resumen, enviarlo por WhatsApp o exportar JSON/CSV.`,
+            "success"
+          );
+        }, 400);
+      });
+
+      btnWhatsappDirect.addEventListener("click", () => {
+        if (!validateForm()) {
+          showStatus("Completa los datos requeridos del formulario para generar el mensaje de WhatsApp.", "error");
+          return;
+        }
+        const tempRecord = {
+          codigo: "PRE-" + Math.floor(1000 + Math.random() * 9000),
+          nombre: document.getElementById("reg-nombre").value.trim(),
+          documento: document.getElementById("reg-documento").value.trim(),
+          email: document.getElementById("reg-email").value.trim(),
+          telefono: document.getElementById("reg-telefono").value.trim(),
+          perfil: document.getElementById("reg-perfil").value,
+          institucion: document.getElementById("reg-institucion").value.trim(),
+          tema: document.getElementById("reg-tema").value.trim(),
+          archivosAdjuntos: loadedFiles.map((f) => f.name),
+        };
+        window.open(buildWhatsAppUrl(tempRecord), "_blank", "noopener,noreferrer");
+      });
+
+      document.getElementById("btn-copy-summary").addEventListener("click", () => {
+        if (sessionRecords.length === 0) {
+          showStatus("No hay registros en la sesión para copiar.", "error");
+          return;
+        }
+        const text = formatRecordSummary(sessionRecords[0]);
+        summaryBox.textContent = text;
+        summaryBox.style.display = "block";
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard
+            .writeText(text)
+            .then(() => showStatus("Resumen del último comprobante copiado al portapapeles.", "success"))
+            .catch(() => showStatus("Resumen mostrado en pantalla; puedes seleccionarlo y copiarlo manualmente.", "info"));
+        } else {
+          showStatus("Resumen mostrado en pantalla; puedes seleccionarlo y copiarlo manualmente.", "info");
+        }
+      });
+
+      function downloadFile(content, filename, mimeType) {
+        try {
+          const blob = new Blob([content], { type: mimeType });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          showStatus(`Archivo "${filename}" generado para descarga.`, "success");
+        } catch (_) {
+          summaryBox.textContent = content;
+          summaryBox.style.display = "block";
+          showStatus("El bloque de Google Sites restringió la descarga directa; el contenido quedó listo para copiar.", "info");
+        }
+      }
+
+      document.getElementById("btn-export-json").addEventListener("click", () => {
+        if (sessionRecords.length === 0) {
+          showStatus("No hay registros en la sesión para exportar.", "error");
+          return;
+        }
+        const payload = {
+          exportadoEn: new Date().toISOString(),
+          programa: "RSL- Cienciometría (20 horas)",
+          costoCurso: COURSE_PRICE,
+          entidadCertificadora: "Cedesur de Colombia",
+          totalRegistros: sessionRecords.length,
+          inscripciones: sessionRecords,
+        };
+        downloadFile(JSON.stringify(payload, null, 2), "historial_RSL_Cienciometria_Cedesur.json", "application/json");
+      });
+
+      document.getElementById("btn-export-csv").addEventListener("click", () => {
+        if (sessionRecords.length === 0) {
+          showStatus("No hay registros en la sesión para exportar.", "error");
+          return;
+        }
+        const headers = ["Codigo", "Costo", "Nombre", "Documento", "Email", "Telefono", "Perfil", "Institucion", "Tema_RSL", "Soportes_Locales", "Fecha_Registro"];
+        const rows = sessionRecords.map((r) =>
+          [
+            r.codigo,
+            r.costo || COURSE_PRICE,
+            r.nombre,
+            r.documento,
+            r.email,
+            r.telefono,
+            r.perfil,
+            r.institucion,
+            r.tema,
+            (r.archivosAdjuntos || []).join("; "),
+            r.fechaRegistro,
+          ]
+            .map((val) => `"${String(val).replace(/"/g, '""')}"`)
+            .join(",")
+        );
+        const csvContent = "\uFEFF" + [headers.join(","), ...rows].join("\n");
+        downloadFile(csvContent, "historial_RSL_Cienciometria_Cedesur.csv", "text/csv;charset=utf-8;");
+      });
+
+      document.getElementById("btn-clear-history").addEventListener("click", () => {
+        persistSessionRecords([]);
+        summaryBox.style.display = "none";
+        renderHistory();
+        showStatus("Registros de sesión limpiados correctamente.", "success");
+      });
+
+      renderHistory();
+    })();
+  </script>
+</body>
+</html>
